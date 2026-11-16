@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimension ngay, 1 dong / ngay"
+    columns:
+      - name: date_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_store
+    description: "Dimension cua hang - SCD Type 1"
+    columns:
+      - name: store_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: store_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customer
+    description: "Dimension khach hang - SCD Type 2"
+    columns:
+      - name: customer_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "Dimension san pham - SCD Type 2"
+    columns:
+      - name: product_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: "Fact ban hang - grain: 1 san pham trong 1 don hang"
+    columns:
+      - name: sales_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: date_sk              
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_sk
+      - name: customer_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_sk
+      - name: product_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_sk
+      - name: store_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_sk

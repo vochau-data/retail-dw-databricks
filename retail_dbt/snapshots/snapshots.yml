@@ -1,0 +1,18 @@
+snapshots:
+  - name: snp_customers
+    description: "Lich su thay doi khach hang (SCD2)"
+    relation: ref('silver_customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols: [full_name, email, phone, gender, city, state, country]
+
+  - name: snp_products
+    description: "Lich su thay doi san pham (SCD2)"
+    relation: ref('silver_products')
+    config:
+      schema: snapshots
+      unique_key: product_id
+      strategy: check
+      check_cols: [product_name, category, brand, unit_price]

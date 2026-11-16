@@ -1,0 +1,45 @@
+name: 'retail_dbt'
+version: '1.0.0'
+profile: 'retail_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Bien dung chung: noi chua file JSON tren Volume
+vars:
+  landing_path: "/Volumes/retail_dw/bronze/landing/dummyjson"
+
+models:
+  retail_dbt:
+    bronze:
+      +schema: bronze
+      +materialized: incremental          # chi them du lieu moi
+      +incremental_strategy: append
+      +on_schema_change: append_new_columns
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+seeds:
+  retail_dbt:
+    +schema: seed
+    stores:
+      +column_types:
+        store_id: int
+        opened_date: date
+        updated_at: timestamp
+# Tu dong go / gan lai PK-FK cho star schema moi lan chay dbt
+on-run-start:
+  - "{{ drop_star_schema_constraints() }}"
+on-run-end:
+  - "{{ apply_star_schema_constraints() }}"

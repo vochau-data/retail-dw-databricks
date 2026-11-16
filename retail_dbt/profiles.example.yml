@@ -1,0 +1,13 @@
+# Copy file nay thanh profiles.yml roi dien thong tin SQL Warehouse cua ban
+# (Databricks -> SQL Warehouses -> chon warehouse -> Connection details)
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: retail_dw
+      schema: dbt_dev
+      host: <your-workspace>.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/<your-warehouse-id>
+      auth_type: oauth
+      threads: 4

@@ -1,0 +1,6 @@
+store_id,store_name,city,region,opened_date,updated_at
+1,Retail Store Ha Noi,Ha Noi,Mien Bac,2020-03-15,2026-01-01 00:00:00
+2,Retail Store Hai Phong,Hai Phong,Mien Bac,2021-06-01,2026-01-01 00:00:00
+3,Retail Store Da Nang,Da Nang,Mien Trung,2021-09-20,2026-01-01 00:00:00
+4,Retail Store Ho Chi Minh,Ho Chi Minh,Mien Nam,2019-11-11,2026-01-01 00:00:00
+5,Retail Store Can Tho Center,Can Tho,Mien Tay,2022-04-30,2026-06-01 00:00:00

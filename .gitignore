@@ -1,0 +1,22 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+venv/
+
+# ---- Du lieu tai ve: khong dua du lieu len Git ----
+landing/
+
+# ---- dbt: file sinh ra khi chay, ai clone ve cung tu tao lai duoc ----
+retail_dbt/target/
+retail_dbt/dbt_packages/
+retail_dbt/logs/
+logs/
+
+# ---- Cau hinh ket noi rieng cua tung may ----
+retail_dbt/profiles.yml
+.databrickscfg
+.env
+
+# ---- File tam cua Office / Power BI ----
+~$*
+*.pbix.bak
